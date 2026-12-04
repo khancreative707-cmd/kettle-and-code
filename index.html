@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kettle &amp; Code — Websites that fill seats for Bengaluru cafés</title>
+<meta name="description" content="Premium one-page websites, interactive 3D menus and Google Business Profile care for independent cafés and restaurants in Bengaluru. Fixed prices, 7-day delivery, 50% advance.">
+<style>
+:root{
+  --ink:#1d1712; --cream:#faf6ef; --paper:#ffffff; --espresso:#3a2d22;
+  --clay:#c96f4a; --sage:#7d8c6f; --gold:#d9a441; --muted:#6f6357;
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream);line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.01em}
+p.lede{color:var(--muted);font-size:1.1rem}
+.tag{font-family:'Courier New',monospace;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;color:var(--clay)}
+nav{position:sticky;top:0;background:rgba(250,246,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e8e0d4;z-index:50}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.logo span{color:var(--clay)}
+nav a.nav{font-family:'Courier New',monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-decoration:none;margin-left:20px}
+nav a.nav:hover{color:var(--ink)}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;background:var(--ink);color:var(--cream);text-decoration:none;font-family:'Courier New',monospace;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);transition:.2s}
+.btn:hover{background:var(--clay);border-color:var(--clay)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--cream)}
+header.hero{padding:96px 0 72px;text-align:center;background:linear-gradient(180deg,#faf6ef 0%,#f3ecdf 100%)}
+header.hero h1{font-size:clamp(2.2rem,5.4vw,3.6rem);line-height:1.12;margin:18px 0 16px;max-width:820px;margin-inline:auto}
+header.hero h1 em{font-style:italic;color:var(--clay)}
+header.hero p{max-width:560px;margin:0 auto 32px;color:var(--muted);font-size:1.08rem}
+.badge{display:inline-block;padding:6px 14px;border:1px solid #e0d5c3;border-radius:999px;font-family:'Courier New',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:#fff}
+section{padding:72px 0}
+section.alt{background:var(--paper)}
+h2{font-size:clamp(1.7rem,3.4vw,2.3rem);margin-bottom:12px}
+.center{text-align:center;max-width:640px;margin:0 auto 48px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media(max-width:860px){.grid3,.grid4{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid #eae2d5;border-radius:var(--radius);padding:28px}
+section.alt .card{background:var(--cream)}
+.card h3{font-size:1.15rem;margin:14px 0 8px}
+.card p{color:var(--muted);font-size:.95rem}
+.num{font-family:'Courier New',monospace;color:var(--clay);font-size:.8rem;letter-spacing:.1em}
+.plan{background:var(--paper);border:1px solid #eae2d5;border-radius:var(--radius);padding:32px;position:relative;display:flex;flex-direction:column}
+.plan.featured{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.plan.featured .price,.plan.featured h3{color:#fff}
+.plan.featured p,.plan.featured li{color:#cfc4b6}
+.plan .price{font-size:2rem;font-weight:700;margin:8px 0 2px}
+.plan .per{font-family:'Courier New',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.plan ul{list-style:none;margin:20px 0;flex:1}
+.plan li{padding:7px 0;border-bottom:1px dashed #e6ddcf;color:var(--muted);font-size:.92rem}
+.plan li:last-child{border-bottom:none}
+.plan.featured li{border-bottom-color:#3d3227}
+.pill{position:absolute;top:-12px;right:24px;background:var(--clay);color:#fff;font-family:'Courier New',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+@media(max-width:860px){.plans{grid-template-columns:1fr}}
+.faq details{border-bottom:1px solid #e8e0d4;padding:18px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:1.02rem}
+.faq p{color:var(--muted);margin-top:10px}
+.steps{counter-reset:s}
+.step{display:flex;gap:18px;padding:16px 0;border-bottom:1px dashed #e6ddcf}
+.step:before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:'Courier New',monospace;color:var(--clay);font-weight:700}
+.quote{background:var(--ink);color:var(--cream);border-radius:var(--radius);padding:48px;text-align:center}
+.quote p{font-size:1.3rem;font-style:italic;max-width:640px;margin:0 auto}
+.quote .who{font-family:'Courier New',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#cfc4b6;margin-top:16px;display:block;font-style:normal}
+footer{background:#171210;color:#b7ab9d;padding:56px 0;font-size:.9rem}
+footer a{color:#d9a441}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+@media(max-width:700px){footer .cols{grid-template-columns:1fr}}
+input,textarea,select{width:100%;padding:13px 14px;border:1px solid #ddd2c0;border-radius:10px;font-family:Georgia,serif;font-size:.95rem;background:#fff;margin-bottom:12px}
+.demo{border-radius:var(--radius);overflow:hidden;border:1px solid #eae2d5;background:var(--paper)}
+.demo .bar{padding:14px 20px;border-bottom:1px solid #eae2d5;display:flex;gap:8px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:#e0d5c3}
+.demo .frame{padding:36px;text-align:center}
+.demo .frame .mk{font-size:1.6rem;font-style:italic;color:var(--ink)}
+.demo .frame small{display:block;margin-top:6px;color:var(--muted);font-family:'Courier New',monospace;letter-spacing:.1em;text-transform:uppercase;font-size:.66rem}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Kettle <span>&amp;</span> Code</a>
+  <div>
+    <a class="nav" href="#services">Services</a>
+    <a class="nav" href="#pricing">Pricing</a>
+    <a class="nav" href="#faq">FAQ</a>
+    <a class="btn" href="#contact" style="margin-left:18px;padding:9px 18px">Enquire</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <span class="badge">Bengaluru · Cafés &amp; local food businesses</span>
+  <h1>Websites that <em>fill seats</em>, built in 7 days.</h1>
+  <p>Kettle &amp; Code is a one-person studio building premium one-page sites, interactive 3D menus and Google Business Profile care for independent cafés, bakeries and restaurants. Fixed prices. No agency retainer talk.</p>
+  <a class="btn" href="#contact">Get a free café audit</a>
+  &nbsp; <a class="btn ghost" href="#pricing">See pricing</a>
+</header>
+
+<section class="alt" id="services">
+  <div class="wrap">
+    <div class="center"><span class="tag">What we do</span><h2>Everything a small food business needs to be found and chosen</h2>
+    <p class="lede">Most cafés lose customers to the search result, not the coffee. We fix the part that decides: how you show up online before anyone walks in.</p></div>
+    <div class="grid3">
+      <div class="card"><span class="num">01</span><h3>Premium one-page site</h3><p>Fast, mobile-first landing page: menu, hours, photos, map, WhatsApp ordering button. Loads in under two seconds on a phone.</p></div>
+      <div class="card"><span class="num">02</span><h3>Interactive 3D menu &amp; hero</h3><p>A signature touch nobody else in your lane has: a real 3D product turntable of your bestseller embedded on your site. Stops the scroll.</p></div>
+      <div class="card"><span class="num">03</span><h3>Google Business Profile care</h3><p>Set-up or full clean-up of your Maps listing: categories, photos, menu link, review replies, monthly posts. This is where walk-ins come from.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="center"><span class="tag">Why it works</span><h2>Four days of work, one page, everything that matters</h2></div>
+    <div class="grid4">
+      <div class="card"><span class="num">Speed</span><h3>Live in 7 days</h3><p>From first call to live URL in one week. You see a working demo before you pay the balance.</p></div>
+      <div class="card"><span class="num">Price</span><h3>Fixed, in writing</h3><p>₹7,999 to ₹14,999, one time. No monthly website "maintenance" you didn't ask for. Retainers only if you want one.</p></div>
+      <div class="card"><span class="num">Proof</span><h3>See it first</h3><p>You get a working demo of your own café page before the 50% balance is due. If the demo doesn't win you over, you owe nothing more.</p></div>
+      <div class="card"><span class="num">Local</span><h3>Built by a café person</h3><p>Your operator runs a café in Bengaluru. Menus, service, rush hours, the real problems. Not a digital agency guessing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="pricing">
+  <div class="wrap">
+    <div class="center"><span class="tag">Pricing</span><h2>Three ways to start</h2><p class="lede">50% advance on UPI to book a slot. Balance on approval of your live demo.</p></div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Launch</h3><div class="price">₹7,999</div><div class="per">one-time · 7 days</div>
+        <ul>
+          <li>Premium one-page website</li>
+          <li>Menu, hours, map &amp; photos</li>
+          <li>WhatsApp / call buttons</li>
+          <li>Google Maps &amp; search ready</li>
+          <li>1 revision round</li>
+          <li>Domain &amp; hosting on your account (costs ~₹800/yr, paid to registrar)</li>
+        </ul>
+        <a class="btn ghost" href="#contact" style="text-align:center">Book Launch</a>
+      </div>
+      <div class="plan featured">
+        <span class="pill">Most cafés pick this</span>
+        <h3>Signature</h3><div class="price">₹14,999</div><div class="per">one-time · 10 days</div>
+        <ul>
+          <li>Everything in Launch</li>
+          <li>Interactive 3D hero: your bestseller, spinning</li>
+          <li>Reviews feed &amp; photo gallery</li>
+          <li>Google Business Profile full set-up</li>
+          <li>First review-reply templates</li>
+          <li>2 revision rounds</li>
+        </ul>
+        <a class="btn" href="#contact" style="text-align:center;border-color:var(--clay);background:var(--clay)">Book Signature</a>
+      </div>
+      <div class="plan">
+        <h3>Café Care</h3><div class="price">₹2,999</div><div class="per">per month · retainer</div>
+        <ul>
+          <li>Menu &amp; price updates (same day)</li>
+          <li>Monthly GBP posts &amp; photo refresh</li>
+          <li>Review replies, drafted for you</li>
+          <li>Simple monthly report: visits &amp; calls</li>
+          <li>Cancel any month</li>
+        </ul>
+        <a class="btn ghost" href="#contact" style="text-align:center">Book Café Care</a>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:.9rem;margin-top:20px">Add-ons: 3D product turntable ₹4,999 · small edits ₹1,999 · extra pages ₹2,499 each.</p>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="center"><span class="tag">Sample build</span><h2>What a café page looks like when it's done right</h2>
+    <p class="lede">This is a live demo build of ours, not a stock template. Every client gets their own version with their menu, their photos and their bestseller in 3D.</p></div>
+    <div class="demo">
+      <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;<span style="font-family:'Courier New',monospace;font-size:.75rem;color:var(--muted)">yourcafe.in</span></div>
+      <div class="frame">
+        <span class="tag">Indiranagar · Open till 11pm</span>
+        <div class="mk">"The flat white that pays our rent."</div>
+        <small>Menu · Hours · WhatsApp order · 3D dessert of the week</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="center"><span class="tag">FAQ</span><h2>Straight answers</h2></div>
+    <div class="faq" style="max-width:720px;margin:0 auto">
+      <details open><summary>Do I need to pay everything upfront?</summary><p>No. 50% advance (UPI) books your slot. The balance is due only after you approve your live demo. If the demo doesn't win you over, you owe nothing more.</p></details>
+      <details><summary>Who owns the website?</summary><p>You do. Domain and hosting go on your own accounts. You get the full source files. If we part ways, everything keeps working.</p></details>
+      <details><summary>What about monthly costs?</summary><p>Hosting is free-tier (we set it up on your account). Your only real cost is the domain, about ₹800 a year, paid directly to the registrar. Café Care retainer is optional.</p></details>
+      <details><summary>Can you do Instagram too?</summary><p>We keep your Google listing and website tight first, because that's where decisions happen. Social packages are on the roadmap, not sold yet.</p></details>
+      <details><summary>How do we start?</summary><p>Fill the form below or email. We do a 15-minute call or café visit, then send a fixed quote in writing within 24 hours.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="center"><span class="tag">Enquire</span><h2>Get a free café audit</h2><p class="lede">We'll look at your Google listing and web presence and reply within 24 hours with two concrete fixes, free, whether you hire us or not.</p></div>
+    <form style="max-width:560px;margin:0 auto" action="mailto:khan.creative.707@gmail.com" method="post" enctype="text/plain">
+      <input type="text" name="name" placeholder="Your name" required>
+      <input type="text" name="business" placeholder="Café or business name" required>
+      <input type="tel" name="phone" placeholder="Phone or WhatsApp" required>
+      <select name="package"><option>Launch ₹7,999</option><option>Signature ₹14,999</option><option>Café Care ₹2,999/mo</option><option>Not sure yet</option></select>
+      <textarea name="message" rows="4" placeholder="Anything we should know?"></textarea>
+      <button class="btn" type="submit" style="width:100%">Send enquiry</button>
+    </form>
+    <p style="text-align:center;color:var(--muted);font-size:.85rem;margin-top:14px">Prefer email? Write to khan.creative.707@gmail.com</p>
+  </div>
+</section>
+
+<section class="alt" id="about">
+  <div class="wrap">
+    <div class="center"><span class="tag">About</span><h2>A studio with café dirt under its nails</h2></div>
+    <div style="max-width:640px;margin:0 auto;color:var(--muted)">
+      <p>Kettle &amp; Code was started by a Bengaluru café operator who kept watching good cafés lose walk-ins to bad first impressions online: broken links, no menu, hours nobody trusts. The fix isn't a ₹50,000 agency contract. It's one sharp page, a listing that ranks, and someone who answers when the menu changes.</p>
+      <p style="margin-top:14px">We build with modern tooling, including AI-assisted design and real 3D rendering, which is how a one-week turnaround at this price is possible. What you see in the demo is what ships.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="logo" style="color:#fff" href="#top">Kettle <span>&amp;</span> Code</a>
+      <p style="margin-top:10px">Websites, 3D menus and Google profile care for Bengaluru's independent cafés.</p></div>
+      <div><strong style="color:#fff">Contact</strong><br><a href="mailto:khan.creative.707@gmail.com">khan.creative.707@gmail.com</a><br>Bengaluru, Karnataka</div>
+      <div><strong style="color:#fff">Legal</strong><br><a href="#privacy">Privacy note</a><br>Prices inclusive of GST at current rates where applicable. Quotations valid 14 days.</div>
+    </div>
+    <p style="margin-top:36px;font-size:.8rem">© 2026 Kettle &amp; Code. All rights reserved.</p>
+  </div>
+</footer>
+<div id="privacy" style="background:#171210;color:#8f8578;padding:8px 24px 40px;font-size:.8rem"><div class="wrap">Privacy: we collect only what you type into this form (name, business, contact) to reply to your enquiry. We never sell it, and we delete it on request. This site sets no tracking cookies.</div></div>
+</body>
+</html>
